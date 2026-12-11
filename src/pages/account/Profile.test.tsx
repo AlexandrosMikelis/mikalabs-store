@@ -158,3 +158,15 @@ test('profile_passesAxe', async () => {
   const { container } = await open()
   await expectNoA11yViolations(container)
 })
+
+test('profile_bioLineBreaks_areSentAsSpaces', async () => {
+  const seen = profileSaves()
+  await open()
+  await userEvent.clear(field('Bio'))
+  await userEvent.type(field('Bio'), 'First line.{Enter}{Enter}Second line.')
+  await userEvent.click(save())
+
+  await screen.findByRole('status')
+  expect(seen.body).toMatchObject({ bio: 'First line. Second line.' })
+  expect(field('Bio')).toHaveAccessibleDescription(/one paragraph/i)
+})

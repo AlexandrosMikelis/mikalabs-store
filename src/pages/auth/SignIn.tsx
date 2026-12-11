@@ -7,7 +7,7 @@ import { safeReturnPath } from '../../session/returnPath.ts'
 import { useSession } from '../../session/SessionProvider.tsx'
 import { Button } from '../../ui/Button.tsx'
 import { TextField } from '../../ui/Field.tsx'
-import { messageFor } from '../../ui/messages.ts'
+import { fieldErrorsFrom, messageFor } from '../../ui/messages.ts'
 import { Notice } from '../../ui/Notice.tsx'
 import { useSubmit } from '../../ui/useSubmit.ts'
 
@@ -52,10 +52,14 @@ export function SignIn() {
     if (Object.keys(errors).length === 0) void action.submit()
   }
 
+  const serverErrors = fieldErrorsFrom(action.error)
+  const errors = { ...serverErrors, ...localErrors }
+  const showError = action.error !== null && Object.keys(serverErrors).length === 0
+
   return (
     <AuthLayout title="Sign in." lead="Welcome back.">
       {notice !== null && action.error === null ? <Notice tone="success">{notice}</Notice> : null}
-      {action.error !== null ? <Notice tone="error">{messageFor(action.error, { UNAUTHENTICATED: REFUSED })}</Notice> : null}
+      {showError ? <Notice tone="error">{messageFor(action.error, { UNAUTHENTICATED: REFUSED })}</Notice> : null}
       <form onSubmit={onSubmit} noValidate>
         <TextField
           label="Email"
@@ -69,7 +73,7 @@ export function SignIn() {
           required
           value={email}
           onChange={setEmail}
-          error={localErrors.email}
+          error={errors.email}
         />
         <TextField
           label="Password"
@@ -80,7 +84,7 @@ export function SignIn() {
           required
           value={password}
           onChange={setPassword}
-          error={localErrors.password}
+          error={errors.password}
         />
         <Button type="submit" busy={action.busy}>
           Sign in

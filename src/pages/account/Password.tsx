@@ -11,6 +11,8 @@ import { NewPasswordFields } from '../auth/NewPasswordFields.tsx'
 import { checkNewPassword, type PasswordErrors } from '../auth/passwordRules.ts'
 import { useAccountAction } from './useAccountAction.ts'
 
+const WRONG_OR_LOCKED = 'That password is wrong, or there were too many attempts. Wait a few minutes and try again.'
+
 export function Password() {
   const { account } = useSession()
   if (account === null) return null
@@ -45,8 +47,9 @@ function PasswordForm({ account }: { account: Account }) {
   }
 
   const code = action.error instanceof ApiError ? action.error.problem.code : null
-  // A 401 that reaches the page means the person is still signed in: the current password was wrong.
-  const currentError = localErrors.current ?? (code === 'UNAUTHENTICATED' ? 'The current password is wrong.' : undefined)
+  // A 401 that reaches the page means the person is still signed in. The server gives the same
+  // answer for a wrong password and for too many wrong guesses, so the sentence covers both.
+  const currentError = localErrors.current ?? (code === 'UNAUTHENTICATED' ? WRONG_OR_LOCKED : undefined)
   const serverPasswordError = code === 'VALIDATION_FAILED' ? messageFor(action.error) : undefined
   const errors: PasswordErrors = { ...localErrors, password: localErrors.password ?? serverPasswordError }
   const showNotice = action.error !== null && code !== 'UNAUTHENTICATED' && code !== 'VALIDATION_FAILED'

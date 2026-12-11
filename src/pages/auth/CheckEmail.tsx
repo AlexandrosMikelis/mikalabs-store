@@ -1,19 +1,14 @@
 import { useState, type FormEvent } from 'react'
-import { Link, useLocation } from 'react-router'
+import { Link } from 'react-router'
 import { resendVerification } from '../../api/account.ts'
 import { AuthLayout } from '../../layout/AuthLayout.tsx'
 import { PATHS } from '../../routes.ts'
+import { rememberedEmail } from '../../session/rememberedEmail.ts'
 import { Button } from '../../ui/Button.tsx'
 import { TextField } from '../../ui/Field.tsx'
-import { messageFor } from '../../ui/messages.ts'
+import { fieldErrorsFrom, messageFor } from '../../ui/messages.ts'
 import { Notice } from '../../ui/Notice.tsx'
 import { useSubmit } from '../../ui/useSubmit.ts'
-
-function rememberedEmail(state: unknown): string | null {
-  if (typeof state !== 'object' || state === null) return null
-  const email = (state as { email?: unknown }).email
-  return typeof email === 'string' && email !== '' ? email : null
-}
 
 /**
  * Shown after sign-up. It never says whether the address has an account, and never repeats the
@@ -21,7 +16,7 @@ function rememberedEmail(state: unknown): string | null {
  * page asks for it again.
  */
 export function CheckEmail() {
-  const remembered = rememberedEmail(useLocation().state)
+  const [remembered] = useState(rememberedEmail)
   const [typed, setTyped] = useState('')
   const [typedError, setTypedError] = useState<string>()
   const [sent, setSent] = useState(false)
@@ -42,6 +37,8 @@ export function CheckEmail() {
     void action.submit()
   }
 
+  const serverEmailError = fieldErrorsFrom(action.error).email
+
   return (
     <AuthLayout title="Check your email.">
       <p className="auth-lead">
@@ -49,7 +46,7 @@ export function CheckEmail() {
         hours.
       </p>
       {sent ? <Notice tone="success">Sent, if that address can be used.</Notice> : null}
-      {action.error !== null ? <Notice tone="error">{messageFor(action.error)}</Notice> : null}
+      {action.error !== null && serverEmailError === undefined ? <Notice tone="error">{messageFor(action.error)}</Notice> : null}
       <form onSubmit={onSubmit} noValidate>
         {remembered === null ? (
           <TextField
@@ -63,7 +60,7 @@ export function CheckEmail() {
             maxLength={254}
             value={typed}
             onChange={setTyped}
-            error={typedError}
+            error={typedError ?? serverEmailError}
           />
         ) : null}
         <Button type="submit" variant="outline" busy={action.busy}>

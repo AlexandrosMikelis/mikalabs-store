@@ -56,7 +56,7 @@ test('delete_wrongPassword_showsError', async () => {
   await userEvent.type(word(), 'delete')
   await userEvent.click(button())
 
-  await waitFor(() => expect(password()).toHaveAccessibleDescription('The password is wrong.'))
+  await waitFor(() => expect(password()).toHaveAccessibleDescription('That password is wrong, or there were too many attempts. Wait a few minutes and try again.'))
   expect(screen.getByTestId('location')).toHaveTextContent('/account/delete')
 })
 

@@ -122,3 +122,17 @@ test('signIn_passesAxe', async () => {
   const { container } = await open()
   await expectNoA11yViolations(container)
 })
+
+test('signIn_serverFieldError_isShownBesideTheField', async () => {
+  server.use(
+    http.get(`${API}/session`, () => HttpResponse.json(aSession(null))),
+    http.post(`${API}/login`, () =>
+      problem(400, 'VALIDATION_FAILED', { errors: [{ field: 'email', code: 'Email', message: 'must be a well-formed email address' }] }),
+    ),
+  )
+  await open()
+  await fill('not-an-email')
+
+  expect(await screen.findByText('must be a well-formed email address')).toBeInTheDocument()
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+})

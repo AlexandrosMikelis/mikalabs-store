@@ -5,7 +5,7 @@ import { AuthLayout } from '../../layout/AuthLayout.tsx'
 import { PATHS } from '../../routes.ts'
 import { Button } from '../../ui/Button.tsx'
 import { TextField } from '../../ui/Field.tsx'
-import { messageFor } from '../../ui/messages.ts'
+import { fieldErrorsFrom, messageFor } from '../../ui/messages.ts'
 import { Notice } from '../../ui/Notice.tsx'
 import { useSubmit } from '../../ui/useSubmit.ts'
 
@@ -31,10 +31,12 @@ export function ForgotPassword() {
     void action.submit()
   }
 
+  const serverEmailError = fieldErrorsFrom(action.error).email
+
   return (
     <AuthLayout title="Forgot your password?" lead="Enter your email and we’ll send a link to choose a new one.">
       {sent ? <Notice tone="success">If that address has an account, we’ve sent a link. It works for 1 hour.</Notice> : null}
-      {action.error !== null ? <Notice tone="error">{messageFor(action.error)}</Notice> : null}
+      {action.error !== null && serverEmailError === undefined ? <Notice tone="error">{messageFor(action.error)}</Notice> : null}
       <form onSubmit={onSubmit} noValidate>
         <TextField
           label="Email"
@@ -48,7 +50,7 @@ export function ForgotPassword() {
           required
           value={email}
           onChange={setEmail}
-          error={emailError}
+          error={emailError ?? serverEmailError}
         />
         <Button type="submit" busy={action.busy}>
           Send the link

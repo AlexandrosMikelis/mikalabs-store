@@ -437,3 +437,8 @@
   max-width: 620px;
   margin-bottom: 32px;
 }
+.account-menu-error {
+  font-size: 13px;
+  color: var(--error);
+  padding: 6px 12px 4px;
+}

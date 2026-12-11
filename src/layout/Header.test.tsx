@@ -68,3 +68,35 @@ test('header_hasNoBrowseLink', async () => {
   await banner().findByRole('link', { name: 'Sign in' })
   expect(screen.queryByRole('link', { name: /browse/i })).not.toBeInTheDocument()
 })
+
+test('header_signOutFails_keepsAccount_andSaysSo', async () => {
+  server.use(
+    http.get(`${API}/session`, () => HttpResponse.json(aSession(anAccount()))),
+    http.post(`${API}/logout`, () => HttpResponse.error()),
+  )
+  await renderApp('/account/profile')
+  await userEvent.click(await banner().findByRole('button', { name: /account menu/i }))
+
+  await userEvent.click(banner().getByRole('button', { name: 'Sign out' }))
+
+  expect(await banner().findByRole('alert')).toHaveTextContent('Couldn’t sign you out. Try again.')
+  expect(screen.getByTestId('location')).toHaveTextContent('/account/profile')
+  expect(banner().getByRole('button', { name: /account menu/i })).toBeInTheDocument()
+  expect(banner().queryByRole('link', { name: 'Sign in' })).not.toBeInTheDocument()
+})
+
+test('header_signOutAnswers401_countsAsSignedOut', async () => {
+  let gone = false
+  server.use(
+    http.get(`${API}/session`, () => HttpResponse.json(aSession(gone ? null : anAccount()))),
+    http.post(`${API}/logout`, () => {
+      gone = true
+      return HttpResponse.json({ status: 401, code: 'UNAUTHENTICATED' }, { status: 401 })
+    }),
+  )
+  await renderApp('/account/profile')
+  await userEvent.click(await banner().findByRole('button', { name: /account menu/i }))
+  await userEvent.click(banner().getByRole('button', { name: 'Sign out' }))
+
+  await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent(/^\/$/))
+})

@@ -33,7 +33,8 @@ export function VerifyEmail() {
   const action = useSubmit(async () => {
     const account = await verifyEmail(token ?? '', password)
     setAccount(account)
-    await refresh()
+    // Verified and signed in already; a failed re-read must not look like a failed verification.
+    await refresh().catch(() => undefined)
     navigate(PATHS.handle, { state: { welcome: true } })
   })
 

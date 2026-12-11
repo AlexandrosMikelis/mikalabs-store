@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { logout } from '../api/account.ts'
+import { ApiError } from '../api/http.ts'
 import type { Account } from '../api/types.ts'
 import { PATHS } from '../routes.ts'
 import { useSession } from '../session/SessionProvider.tsx'
@@ -37,6 +38,7 @@ export function Header() {
 
 function AccountMenu({ account }: { account: Account }) {
   const [open, setOpen] = useState(false)
+  const [failed, setFailed] = useState(false)
   const container = useRef<HTMLDivElement>(null)
   const menuId = useId()
   const navigate = useNavigate()
@@ -58,15 +60,34 @@ function AccountMenu({ account }: { account: Account }) {
     }
   }, [open])
 
+  /**
+   * Signs out. The header only shows "signed out" when the server agrees: the call succeeded, it
+   * answered 401 (already signed out), or a fresh read of the session says so. Otherwise the
+   * person is told it did not work, because the session cookie is still valid.
+   */
   async function signOut() {
+    setFailed(false)
+    let signedOut = false
     try {
       await logout()
-    } finally {
-      // Whatever happened, read the session again: it is the truth, and the CSRF token has changed.
-      markSignedOut()
-      navigate(PATHS.home)
-      await refresh().catch(() => undefined)
+      signedOut = true
+    } catch (error) {
+      if (error instanceof ApiError && error.problem.status === 401) signedOut = true
     }
+    if (!signedOut) {
+      signedOut = await refresh().then(
+        (session) => !session.authenticated,
+        () => false,
+      )
+    }
+    if (!signedOut) {
+      setFailed(true)
+      return
+    }
+    markSignedOut()
+    navigate(PATHS.home)
+    // The CSRF token changes at sign-out; read the session before anything else writes.
+    await refresh().catch(() => undefined)
   }
 
   return (
@@ -82,6 +103,11 @@ function AccountMenu({ account }: { account: Account }) {
           <button type="button" onClick={() => void signOut()}>
             Sign out
           </button>
+          {failed ? (
+            <p className="account-menu-error" role="alert">
+              Couldn’t sign you out. Try again.
+            </p>
+          ) : null}
         </div>
       ) : null}
     </div>

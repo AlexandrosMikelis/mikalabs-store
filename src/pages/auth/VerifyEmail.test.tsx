@@ -112,3 +112,21 @@ test('verify_passwordFields_useNewPasswordAutocomplete', async () => {
   expect(password()).toHaveAttribute('autocomplete', 'new-password')
   expect(password()).toHaveAttribute('type', 'password')
 })
+
+test('verify_sessionReadFailsAfterSuccess_stillContinues', async () => {
+  let verified = false
+  server.use(
+    http.get(`${API}/session`, () => (verified ? HttpResponse.error() : HttpResponse.json(aSession(null)))),
+    http.post(`${API}/verify-email`, () => {
+      verified = true
+      return HttpResponse.json(anAccount())
+    }),
+  )
+  await renderApp('/verify-email?token=tok-123')
+  await screen.findByRole('heading', { level: 1 })
+
+  await fill('a-long-password')
+
+  await waitFor(() => expect(location()).toHaveTextContent('/account/handle'))
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+})

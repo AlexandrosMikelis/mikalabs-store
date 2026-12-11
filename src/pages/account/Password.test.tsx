@@ -58,7 +58,7 @@ test('password_wrongCurrent_showsFieldError', async () => {
   await open()
   await fill('not-the-password')
 
-  await waitFor(() => expect(screen.getByLabelText('Current password')).toHaveAccessibleDescription('The current password is wrong.'))
+  await waitFor(() => expect(screen.getByLabelText('Current password')).toHaveAccessibleDescription('That password is wrong, or there were too many attempts. Wait a few minutes and try again.'))
   expect(screen.getByTestId('location')).toHaveTextContent('/account/password')
 })
 

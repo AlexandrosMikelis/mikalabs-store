@@ -28,3 +28,19 @@ test('forgot_emptyEmail_isRefusedBeforeSending', async () => {
   await userEvent.click(await screen.findByRole('button', { name: /send the link/i }))
   expect(screen.getByLabelText('Email')).toHaveAccessibleDescription('Enter your email address.')
 })
+
+test('forgot_serverFieldError_isShownBesideTheField', async () => {
+  const { problem } = await import('../../test/handlers.ts')
+  server.use(
+    http.post(`${API}/password/forgot`, () =>
+      problem(400, 'VALIDATION_FAILED', { errors: [{ field: 'email', code: 'Email', message: 'must be a well-formed email address' }] }),
+    ),
+  )
+  await renderApp('/forgot-password', { account: null })
+  await userEvent.type(await screen.findByLabelText('Email'), 'not-an-email')
+  await userEvent.click(screen.getByRole('button', { name: /send the link/i }))
+
+  expect(await screen.findByText('must be a well-formed email address')).toBeInTheDocument()
+  expect(screen.getByLabelText('Email')).toHaveAttribute('aria-invalid', 'true')
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+})

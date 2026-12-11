@@ -33,6 +33,9 @@ test('signUp_trimsEmail_andGoesToCheckEmail', async () => {
 
   await waitFor(() => expect(location()).toHaveTextContent('/check-email'))
   expect(body).toEqual({ email: 'name@example.test', displayName: 'Ada Lovelace' })
+  // The address is remembered in memory, never in history state (which survives a refresh).
+  expect(screen.getByTestId('location-state')).toHaveTextContent('null')
+  expect(screen.getByRole('button', { name: /send it again/i })).toBeInTheDocument()
   expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('Check your email.')
 })
 

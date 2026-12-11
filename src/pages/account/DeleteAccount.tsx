@@ -13,6 +13,8 @@ import { useAccountAction } from './useAccountAction.ts'
 
 const CONFIRM_WORD = 'delete'
 const DELETED = 'Your account was deleted.'
+/** The server answers the same for a wrong password and for too many wrong guesses. */
+const WRONG_OR_LOCKED = 'That password is wrong, or there were too many attempts. Wait a few minutes and try again.'
 
 export function DeleteAccount() {
   const { account } = useSession()
@@ -67,7 +69,7 @@ function DeleteForm({ account }: { account: Account }) {
             required
             value={password}
             onChange={setPassword}
-            error={passwordError ?? (wrongPassword ? 'The password is wrong.' : undefined)}
+            error={passwordError ?? (wrongPassword ? WRONG_OR_LOCKED : undefined)}
           />
         ) : null}
         <TextField label="Type “delete” to confirm" name="confirm" autoComplete="off" autoCapitalize="none" spellCheck={false} value={word} onChange={setWord} />

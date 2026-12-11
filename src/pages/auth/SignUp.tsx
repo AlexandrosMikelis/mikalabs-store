@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router'
 import { signUp } from '../../api/account.ts'
 import { AuthLayout } from '../../layout/AuthLayout.tsx'
 import { PATHS } from '../../routes.ts'
+import { rememberEmail } from '../../session/rememberedEmail.ts'
 import { Button } from '../../ui/Button.tsx'
 import { TextField } from '../../ui/Field.tsx'
 import { fieldErrorsFrom, messageFor } from '../../ui/messages.ts'
@@ -22,7 +23,8 @@ export function SignUp() {
   const action = useSubmit(async () => {
     const trimmedEmail = email.trim()
     await signUp(trimmedEmail, displayName.trim())
-    navigate(PATHS.checkEmail, { state: { email: trimmedEmail } })
+    rememberEmail(trimmedEmail)
+    navigate(PATHS.checkEmail)
   })
 
   function onSubmit(event: FormEvent) {

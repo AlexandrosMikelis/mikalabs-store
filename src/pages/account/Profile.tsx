@@ -12,11 +12,16 @@ const MAX_LINKS = 3
 const HTTPS = /^https:\/\/\S+$/
 const MUST_BE_HTTPS = 'The address must start with https://'
 
+/** The server stores the bio as one paragraph: line breaks and tabs become single spaces. */
+function onePara(text: string): string {
+  return text.replace(/\s+/g, ' ').trim()
+}
+
 /** What the form would send: trimmed, empty text as null, empty link rows dropped. */
 function toUpdate(displayName: string, bio: string, website: string, links: ProfileLink[]): ProfileUpdate {
   return {
     displayName: displayName.trim(),
-    bio: bio.trim() === '' ? null : bio.trim(),
+    bio: onePara(bio) === '' ? null : onePara(bio),
     website: website.trim() === '' ? null : website.trim(),
     links: links
       .map((link) => ({ label: link.label.trim(), url: link.url.trim() }))
@@ -92,7 +97,7 @@ function ProfileForm({ account, onSaved }: { account: Account; onSaved(account: 
       {showNotice ? <Notice tone="error">{messageFor(action.error)}</Notice> : null}
       <form onSubmit={onSubmit} noValidate>
         <TextField label="Display name" name="displayName" autoComplete="name" maxLength={60} required value={displayName} onChange={setDisplayName} error={errors.displayName} />
-        <TextArea label="Bio" name="bio" maxLength={500} value={bio} onChange={setBio} error={errors.bio} />
+        <TextArea label="Bio" name="bio" maxLength={500} hint="One paragraph. Line breaks are saved as spaces." value={bio} onChange={setBio} error={errors.bio} />
         <TextField label="Website" name="website" type="url" inputMode="url" autoCapitalize="none" spellCheck={false} maxLength={300} hint="Optional. Must start with https://" value={website} onChange={setWebsite} error={errors.website} />
 
         <fieldset className="links">
