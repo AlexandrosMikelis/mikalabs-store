@@ -1,6 +1,6 @@
 # Store front end, step 1: the frame and accounts
 
-Status: draft for the founder's approval, 2026-12-11.
+Status: approved by the founder, 2026-12-11. The repository is public.
 
 This is the first of four small steps that build the store's front end. It follows
 section 9 of the approved accounts design
@@ -191,11 +191,9 @@ but can skip it.
   the company site does, so email links, bookmarks and refreshes open with a
   normal 200 answer. A `404.html` copy of the app covers every other address and
   shows the "page not found" page.
-- Whether the repository is public or private is the founder's choice (section
-  11). The company site's repository is public; GitHub Pages on a private
-  repository needs a paid GitHub plan. If it is public, the mockups and this
-  document are public with it, and nothing secret may ever be committed (nothing
-  secret is needed: the API address is public).
+- The repository is public (founder's decision, 2026-12-11), like the company
+  site's. The mockups and this document are public with it, and nothing secret
+  may ever be committed (nothing secret is needed: the API address is public).
 - The API address is a build setting: production `https://api.mikalaboratories.com`,
   local `http://localhost:8080`.
 - Because the host cannot send headers, the page itself carries a content security
@@ -219,9 +217,7 @@ the initials circle picks its letters.
 
 ## 11. What the founder needs to do
 
-- Say yes to creating the GitHub repository `mikalabs-store`, and choose public
-  (like the company site; free hosting) or private (needs a paid GitHub plan for
-  Pages).
+- Done 2026-12-11: chose a public GitHub repository `mikalabs-store`.
 - Add one DNS record at Squarespace for `store` (the builder gives the exact
   values) and switch on GitHub Pages for the repository.
 - Approve the final wording of the home page before it goes live.
