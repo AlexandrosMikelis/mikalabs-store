@@ -2,6 +2,9 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { SiteLayout } from './layout/SiteLayout.tsx'
 import { Titled } from './layout/Titled.tsx'
 import { CheckEmail } from './pages/auth/CheckEmail.tsx'
+import { ForgotPassword } from './pages/auth/ForgotPassword.tsx'
+import { ResetPassword } from './pages/auth/ResetPassword.tsx'
+import { SignIn } from './pages/auth/SignIn.tsx'
 import { SignUp } from './pages/auth/SignUp.tsx'
 import { VerifyEmail } from './pages/auth/VerifyEmail.tsx'
 import { Home } from './pages/Home.tsx'
@@ -41,6 +44,34 @@ export function AppRoutes() {
               <SignUp />
             </Titled>
           </RequireAnon>
+        }
+      />
+      <Route
+        path={PATHS.signIn}
+        element={
+          <RequireAnon>
+            <Titled title="Sign in">
+              <SignIn />
+            </Titled>
+          </RequireAnon>
+        }
+      />
+      <Route
+        path={PATHS.forgotPassword}
+        element={
+          <RequireAnon>
+            <Titled title="Forgot your password?">
+              <ForgotPassword />
+            </Titled>
+          </RequireAnon>
+        }
+      />
+      <Route
+        path={PATHS.resetPassword}
+        element={
+          <Titled title="Choose a new password">
+            <ResetPassword />
+          </Titled>
         }
       />
       <Route
