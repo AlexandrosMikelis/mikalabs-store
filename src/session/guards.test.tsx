@@ -62,7 +62,7 @@ test('requireAuth_afterDeliberateSignOut_goesHome_notToSignIn', async () => {
   const { useSession } = await import('./SessionProvider.tsx')
   function Leave() {
     const { markSignedOut } = useSession()
-    return <button onClick={markSignedOut}>leave</button>
+    return <button onClick={() => markSignedOut()}>leave</button>
   }
   const withHome = (
     <Routes>

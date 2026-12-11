@@ -2,6 +2,9 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { AccountLayout } from './layout/AccountLayout.tsx'
 import { SiteLayout } from './layout/SiteLayout.tsx'
 import { Titled } from './layout/Titled.tsx'
+import { DeleteAccount } from './pages/account/DeleteAccount.tsx'
+import { Handle } from './pages/account/Handle.tsx'
+import { Password } from './pages/account/Password.tsx'
 import { Profile } from './pages/account/Profile.tsx'
 import { CheckEmail } from './pages/auth/CheckEmail.tsx'
 import { ForgotPassword } from './pages/auth/ForgotPassword.tsx'
@@ -47,6 +50,30 @@ export function AppRoutes() {
             element={
               <Titled title="Profile">
                 <Profile />
+              </Titled>
+            }
+          />
+          <Route
+            path={PATHS.handle}
+            element={
+              <Titled title="Handle">
+                <Handle />
+              </Titled>
+            }
+          />
+          <Route
+            path={PATHS.password}
+            element={
+              <Titled title="Password">
+                <Password />
+              </Titled>
+            }
+          />
+          <Route
+            path={PATHS.deleteAccount}
+            element={
+              <Titled title="Delete account">
+                <DeleteAccount />
               </Titled>
             }
           />

@@ -31,10 +31,12 @@ export function RequireAuth({ children }: { children: ReactNode }) {
 }
 
 function AuthOnly({ children }: { children: ReactNode }) {
-  const { account, leftOnPurpose } = useSession()
+  const { account, leftOnPurpose, departureNotice } = useSession()
   const location = useLocation()
   if (account === null) {
-    if (leftOnPurpose) return <Navigate to={PATHS.home} replace />
+    if (leftOnPurpose) {
+      return <Navigate to={PATHS.home} replace state={departureNotice === null ? undefined : { notice: departureNotice }} />
+    }
     const next = encodeURIComponent(location.pathname + location.search)
     return <Navigate to={`${PATHS.signIn}?next=${next}`} replace />
   }

@@ -16,9 +16,11 @@ export type SessionValue = {
    * The person chose to leave (signed out, or deleted the account). Clears the account at once and
    * remembers that it was deliberate, so private pages send them home, not to the sign-in page.
    */
-  markSignedOut(): void
+  markSignedOut(notice?: string): void
   /** True from a deliberate sign-out until someone signs in again. */
   leftOnPurpose: boolean
+  /** A sentence to show on the home page after a deliberate departure, if one was given. */
+  departureNotice: string | null
   /** Reads the session again and says whether the person is still signed in. For ambiguous 401s. */
   confirmSignedIn(): Promise<boolean>
 }
@@ -36,6 +38,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<SessionStatus>('loading')
   const [account, setAccountState] = useState<Account | null>(null)
   const [leftOnPurpose, setLeftOnPurpose] = useState(false)
+  const [departureNotice, setDepartureNotice] = useState<string | null>(null)
   const csrfToken = useRef<string | null>(null)
   const lastRead = useRef(0)
 
@@ -44,9 +47,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     if (next !== null) setLeftOnPurpose(false)
   }, [])
 
-  const markSignedOut = useCallback(() => {
+  const markSignedOut = useCallback((notice?: string) => {
     setAccountState(null)
     setLeftOnPurpose(true)
+    setDepartureNotice(notice ?? null)
   }, [])
 
   const refresh = useCallback(async (): Promise<Session> => {
@@ -82,8 +86,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, [refresh])
 
   const value = useMemo(
-    () => ({ status, account, refresh, setAccount, confirmSignedIn, markSignedOut, leftOnPurpose }),
-    [status, account, refresh, setAccount, confirmSignedIn, markSignedOut, leftOnPurpose],
+    () => ({ status, account, refresh, setAccount, confirmSignedIn, markSignedOut, leftOnPurpose, departureNotice }),
+    [status, account, refresh, setAccount, confirmSignedIn, markSignedOut, leftOnPurpose, departureNotice],
   )
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>
 }

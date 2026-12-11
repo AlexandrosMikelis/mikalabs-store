@@ -1,6 +1,14 @@
+import { useLocation } from 'react-router'
 import { PATHS } from '../routes.ts'
 import { useSession } from '../session/SessionProvider.tsx'
 import { ButtonLink } from '../ui/Button.tsx'
+import { Notice } from '../ui/Notice.tsx'
+
+function noticeFrom(state: unknown): string | null {
+  if (typeof state !== 'object' || state === null) return null
+  const notice = (state as { notice?: unknown }).notice
+  return typeof notice === 'string' ? notice : null
+}
 
 /**
  * The opening-soon page. Its wording is a placeholder until the founder approves the final copy.
@@ -8,8 +16,10 @@ import { ButtonLink } from '../ui/Button.tsx'
  */
 export function Home() {
   const { status, account } = useSession()
+  const notice = noticeFrom(useLocation().state)
   return (
     <section className="home wrap">
+      {notice !== null ? <Notice tone="success">{notice}</Notice> : null}
       <p className="eyebrow">MIKA Labs Store</p>
       <h1>Opening soon.</h1>
       <p className="home-lead">
