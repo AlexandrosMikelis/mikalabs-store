@@ -266,3 +266,30 @@
     gap: 12px;
   }
 }
+
+/* Narrow phones: keep the header on one line. The mark and "Store" stay; the company name goes. */
+.site-nav a {
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .site-header .logo-name {
+    display: none;
+  }
+  .site-header .btn-small {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+  .site-header .logo {
+    gap: 6px;
+  }
+  .site-header .logo svg {
+    width: 34px;
+    height: 24px;
+  }
+  .site-nav {
+    gap: 10px;
+  }
+  .site-nav-link {
+    font-size: 14px;
+  }
+}
