@@ -22,4 +22,8 @@ export default tseslint.config(
       ],
     },
   },
+  {
+    files: ['**/*.test.{ts,tsx,mjs}', 'src/test/**'],
+    languageOptions: { globals: globals.vitest },
+  },
 )
