@@ -15,7 +15,7 @@ export function Header() {
     <header className="site-header">
       <div className="wrap site-header-row">
         <Logo />
-        <nav aria-label="Account" className="site-nav">
+        <nav aria-label="Site" className="site-nav">
           {status === 'loading' ? null : account === null ? (
             <>
               <Link className="site-nav-link" to={PATHS.signIn}>

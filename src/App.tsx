@@ -1,6 +1,8 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
+import { AccountLayout } from './layout/AccountLayout.tsx'
 import { SiteLayout } from './layout/SiteLayout.tsx'
 import { Titled } from './layout/Titled.tsx'
+import { Profile } from './pages/account/Profile.tsx'
 import { CheckEmail } from './pages/auth/CheckEmail.tsx'
 import { ForgotPassword } from './pages/auth/ForgotPassword.tsx'
 import { ResetPassword } from './pages/auth/ResetPassword.tsx'
@@ -33,7 +35,22 @@ export function AppRoutes() {
           }
         />
         <Route path={PATHS.account} element={<Navigate to={PATHS.profile} replace />} />
-        <Route path={PATHS.profile} element={<RequireAuth>{notFound}</RequireAuth>} />
+        <Route
+          element={
+            <RequireAuth>
+              <AccountLayout />
+            </RequireAuth>
+          }
+        >
+          <Route
+            path={PATHS.profile}
+            element={
+              <Titled title="Profile">
+                <Profile />
+              </Titled>
+            }
+          />
+        </Route>
         <Route path="*" element={notFound} />
       </Route>
       <Route
