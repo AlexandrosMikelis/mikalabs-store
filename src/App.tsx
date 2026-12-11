@@ -3,6 +3,7 @@ import { SiteLayout } from './layout/SiteLayout.tsx'
 import { Titled } from './layout/Titled.tsx'
 import { CheckEmail } from './pages/auth/CheckEmail.tsx'
 import { SignUp } from './pages/auth/SignUp.tsx'
+import { VerifyEmail } from './pages/auth/VerifyEmail.tsx'
 import { Home } from './pages/Home.tsx'
 import { NotFound } from './pages/NotFound.tsx'
 import { PATHS } from './routes.ts'
@@ -40,6 +41,14 @@ export function AppRoutes() {
               <SignUp />
             </Titled>
           </RequireAnon>
+        }
+      />
+      <Route
+        path={PATHS.verifyEmail}
+        element={
+          <Titled title="Choose a password">
+            <VerifyEmail />
+          </Titled>
         }
       />
       <Route
