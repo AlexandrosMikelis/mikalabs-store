@@ -57,3 +57,24 @@ test('guard_apiUnreachable_saysSo_andRetries', async () => {
   screen.getByRole('button', { name: /try again/i }).click()
   expect(await screen.findByText('private page')).toBeInTheDocument()
 })
+
+test('requireAuth_afterDeliberateSignOut_goesHome_notToSignIn', async () => {
+  const { useSession } = await import('./SessionProvider.tsx')
+  function Leave() {
+    const { markSignedOut } = useSession()
+    return <button onClick={markSignedOut}>leave</button>
+  }
+  const withHome = (
+    <Routes>
+      <Route path="/" element={<p>home page</p>} />
+      <Route path="/account/profile" element={<RequireAuth><Leave /></RequireAuth>} />
+      <Route path="/sign-in" element={<p>sign-in page</p>} />
+    </Routes>
+  )
+  renderAt('/account/profile', withHome, { account: anAccount() })
+
+  ;(await screen.findByRole('button', { name: 'leave' })).click()
+
+  expect(await screen.findByText('home page')).toBeInTheDocument()
+  expect(location()).toHaveTextContent(/^\/$/)
+})

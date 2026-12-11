@@ -31,9 +31,10 @@ export function RequireAuth({ children }: { children: ReactNode }) {
 }
 
 function AuthOnly({ children }: { children: ReactNode }) {
-  const { account } = useSession()
+  const { account, leftOnPurpose } = useSession()
   const location = useLocation()
   if (account === null) {
+    if (leftOnPurpose) return <Navigate to={PATHS.home} replace />
     const next = encodeURIComponent(location.pathname + location.search)
     return <Navigate to={`${PATHS.signIn}?next=${next}`} replace />
   }

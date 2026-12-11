@@ -12,6 +12,13 @@ export type SessionValue = {
   /** Reads the session again. Call after sign-in, verification and sign-out: the CSRF token changes. */
   refresh(): Promise<Session>
   setAccount(account: Account | null): void
+  /**
+   * The person chose to leave (signed out, or deleted the account). Clears the account at once and
+   * remembers that it was deliberate, so private pages send them home, not to the sign-in page.
+   */
+  markSignedOut(): void
+  /** True from a deliberate sign-out until someone signs in again. */
+  leftOnPurpose: boolean
   /** Reads the session again and says whether the person is still signed in. For ambiguous 401s. */
   confirmSignedIn(): Promise<boolean>
 }
@@ -27,9 +34,20 @@ const REFOCUS_AFTER_MS = 5 * 60_000
  */
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<SessionStatus>('loading')
-  const [account, setAccount] = useState<Account | null>(null)
+  const [account, setAccountState] = useState<Account | null>(null)
+  const [leftOnPurpose, setLeftOnPurpose] = useState(false)
   const csrfToken = useRef<string | null>(null)
   const lastRead = useRef(0)
+
+  const setAccount = useCallback((next: Account | null) => {
+    setAccountState(next)
+    if (next !== null) setLeftOnPurpose(false)
+  }, [])
+
+  const markSignedOut = useCallback(() => {
+    setAccountState(null)
+    setLeftOnPurpose(true)
+  }, [])
 
   const refresh = useCallback(async (): Promise<Session> => {
     try {
@@ -43,7 +61,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       setStatus((current) => (current === 'ready' ? current : 'unreachable'))
       throw error
     }
-  }, [])
+  }, [setAccount])
 
   const confirmSignedIn = useCallback(async () => (await refresh()).authenticated, [refresh])
 
@@ -64,8 +82,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, [refresh])
 
   const value = useMemo(
-    () => ({ status, account, refresh, setAccount, confirmSignedIn }),
-    [status, account, refresh, confirmSignedIn],
+    () => ({ status, account, refresh, setAccount, confirmSignedIn, markSignedOut, leftOnPurpose }),
+    [status, account, refresh, setAccount, confirmSignedIn, markSignedOut, leftOnPurpose],
   )
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>
 }

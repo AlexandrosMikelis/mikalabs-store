@@ -31,3 +31,9 @@ export function renderAt(path: string, ui: ReactNode, options: RenderOptions = {
     </MemoryRouter>,
   )
 }
+
+/** Renders the whole app (every route) at `path`. */
+export async function renderApp(path: string, options: RenderOptions = {}): Promise<RenderResult> {
+  const { AppRoutes } = await import('../App.tsx')
+  return renderAt(path, <AppRoutes />, options)
+}
