@@ -1,0 +1,103 @@
+/* Design tokens and base styles, copied from the company site (mikalabs-webapp/src/styles.css). */
+:root {
+  --navy: #0a2540;
+  --ink: #1a1f36;
+  --text: #425466;
+  --soft: #5e6d82;
+  --line: #e3e8ee;
+  --tint: #f6f9fc;
+  --accent: #635bff;
+  --accent-tint: #efeeff;
+  --accent-hover-border: #c9c6ff;
+  --on-navy: #adbdcc;
+  --on-navy-muted: #8496ab;
+  --cyan: #80e9ff;
+  --error: #b42318;
+  --error-bg: #fef3f2;
+  --error-line: #fecdca;
+  --success: #127a4b;
+  --success-bg: #ddf7ea;
+  --radius-pill: 999px;
+  --radius-card: 16px;
+  --radius-input: 10px;
+  --shadow-card: 0 16px 32px -20px rgba(10, 37, 64, 0.3);
+  --shadow-menu: 0 20px 40px -16px rgba(10, 37, 64, 0.25);
+  --wrap: 1088px;
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--navy);
+  margin: 0;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.wrap {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding-left: max(24px, env(safe-area-inset-left));
+  padding-right: max(24px, env(safe-area-inset-right));
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
