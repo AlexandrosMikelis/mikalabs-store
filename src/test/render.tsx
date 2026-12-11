@@ -9,7 +9,7 @@ import { server } from './server.ts'
 /** Shows where the router currently is, so tests can assert on redirects. */
 export function LocationProbe() {
   const location = useLocation()
-  return <output data-testid="location">{location.pathname + location.search}</output>
+  return <span data-testid="location">{location.pathname + location.search}</span>
 }
 
 export type RenderOptions = {

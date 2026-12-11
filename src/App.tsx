@@ -1,10 +1,12 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { SiteLayout } from './layout/SiteLayout.tsx'
 import { Titled } from './layout/Titled.tsx'
+import { CheckEmail } from './pages/auth/CheckEmail.tsx'
+import { SignUp } from './pages/auth/SignUp.tsx'
 import { Home } from './pages/Home.tsx'
 import { NotFound } from './pages/NotFound.tsx'
 import { PATHS } from './routes.ts'
-import { RequireAuth } from './session/guards.tsx'
+import { RequireAnon, RequireAuth } from './session/guards.tsx'
 import { SessionProvider } from './session/SessionProvider.tsx'
 
 const notFound = (
@@ -30,6 +32,26 @@ export function AppRoutes() {
         <Route path={PATHS.profile} element={<RequireAuth>{notFound}</RequireAuth>} />
         <Route path="*" element={notFound} />
       </Route>
+      <Route
+        path={PATHS.signUp}
+        element={
+          <RequireAnon>
+            <Titled title="Create an account">
+              <SignUp />
+            </Titled>
+          </RequireAnon>
+        }
+      />
+      <Route
+        path={PATHS.checkEmail}
+        element={
+          <RequireAnon>
+            <Titled title="Check your email">
+              <CheckEmail />
+            </Titled>
+          </RequireAnon>
+        }
+      />
     </Routes>
   )
 }
