@@ -1,0 +1,105 @@
+<style>
+  .mk{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#425466;background:#fff;border-radius:10px;overflow:hidden;border:1px solid #E3E8EE;text-align:left;font-size:13px;line-height:1.5}
+  .mk *{box-sizing:border-box}
+  .mk .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid #E3E8EE;background:#fff}
+  .mk .logo{font-weight:700;color:#0A2540;letter-spacing:.04em;font-size:12px}
+  .mk .logo span{color:#635BFF;font-weight:600;margin-left:6px;letter-spacing:0}
+  .mk .links{display:flex;gap:14px;font-size:12px;color:#5E6D82;align-items:center}
+  .mk .pill{border:1.5px solid #635BFF;color:#635BFF;border-radius:999px;padding:4px 12px;font-weight:600}
+  .mk h4{margin:0 0 4px;color:#0A2540;font-size:22px;letter-spacing:-.03em;font-weight:700}
+  .mk .sub{color:#5E6D82;margin:0 0 16px;font-size:12.5px}
+  .mk label{display:block;font-size:12px;font-weight:600;color:#1A1F36;margin:0 0 5px}
+  .mk .in{border:1px solid #E3E8EE;border-radius:10px;height:36px;margin-bottom:12px;background:#fff}
+  .mk .in.focus{border-color:#635BFF;box-shadow:0 0 0 3px rgba(99,91,255,.15)}
+  .mk .btn{background:#635BFF;color:#fff;border-radius:999px;text-align:center;padding:9px 16px;font-weight:600;font-size:13px}
+  .mk .row{display:flex;justify-content:space-between;font-size:12px;margin-top:12px}
+  .mk a{color:#635BFF;text-decoration:none;font-weight:500}
+  .mk .foot{background:#F6F9FC;border-top:1px solid #E3E8EE;padding:10px 18px;font-size:11px;color:#5E6D82}
+  .mk .dots{background-color:#F6F9FC;background-image:radial-gradient(#d5dce6 1px,transparent 1px);background-size:14px 14px}
+  .cards{grid-template-columns:1fr !important;gap:28px !important}
+</style>
+
+<h2>Sign-in screen: which layout feels right for the store?</h2>
+<p class="subtitle">All three use the company site's colours, type and pill buttons. The same layout would carry over to sign up, forgot password, verify email and reset password. Click one, then tell me in the terminal.</p>
+
+<div class="cards">
+
+  <div class="card" data-choice="a-centred-card" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:18px;background:#eef1f5">
+      <div class="mk">
+        <div class="nav"><div class="logo">MIKA LABS<span>Store</span></div><div class="links"><span>Browse</span><span class="pill">Sign in</span></div></div>
+        <div class="dots" style="padding:38px 18px;display:flex;justify-content:center">
+          <div style="background:#fff;border:1px solid #E3E8EE;border-radius:16px;padding:26px;width:340px;box-shadow:0 16px 32px -20px rgba(10,37,64,.3)">
+            <h4>Sign in.</h4>
+            <p class="sub">Welcome back to the MIKA Labs store.</p>
+            <label>Email</label><div class="in focus"></div>
+            <label>Password</label><div class="in"></div>
+            <div class="btn">Sign in</div>
+            <div class="row"><a>Forgot password?</a><a>Create an account</a></div>
+          </div>
+        </div>
+        <div class="foot">MIKA Laboratories · Terms · Privacy</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A. Centred card</h3>
+      <p>A single white card on the site's dotted tint background. Most focused: nothing on the page but the form. The usual pattern for sign-in, and the calmest.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b-split" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:18px;background:#eef1f5">
+      <div class="mk">
+        <div style="display:flex;min-height:330px">
+          <div style="flex:1;background:#0A2540;color:#ADBDCC;padding:26px;display:flex;flex-direction:column;justify-content:space-between">
+            <div class="logo" style="color:#fff">MIKA LABS<span style="color:#80E9FF">Store</span></div>
+            <div>
+              <div style="color:#fff;font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin-bottom:8px">AI agents you can put to work.</div>
+              <div style="font-size:12.5px">One account to buy agents and to sell your own.</div>
+            </div>
+            <div style="font-size:11px;color:#8496AB">MIKA Laboratories</div>
+          </div>
+          <div style="flex:1;padding:34px 30px;display:flex;flex-direction:column;justify-content:center">
+            <h4>Sign in.</h4>
+            <p class="sub">Welcome back.</p>
+            <label>Email</label><div class="in focus"></div>
+            <label>Password</label><div class="in"></div>
+            <div class="btn">Sign in</div>
+            <div class="row"><a>Forgot password?</a><a>Create an account</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B. Split screen</h3>
+      <p>Navy panel with one line about the store on the left, the form on the right. More presence and a place to say what the account is for. No normal header on these pages; on a phone the navy panel shrinks to a strip.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c-inline-page" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:18px;background:#eef1f5">
+      <div class="mk">
+        <div class="nav"><div class="logo">MIKA LABS<span>Store</span></div><div class="links"><span>Browse</span><span class="pill">Sign in</span></div></div>
+        <div style="padding:34px 30px;display:flex;gap:40px">
+          <div style="flex:1.1">
+            <div style="color:#635BFF;font-weight:600;font-size:12px;margin-bottom:6px">Account</div>
+            <div style="color:#0A2540;font-size:32px;font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-bottom:10px">Sign in.</div>
+            <div style="font-size:13px;max-width:240px">One account to buy agents and to sell your own.</div>
+          </div>
+          <div style="flex:1;max-width:320px">
+            <label>Email</label><div class="in focus"></div>
+            <label>Password</label><div class="in"></div>
+            <div class="btn">Sign in</div>
+            <div class="row"><a>Forgot password?</a><a>Create an account</a></div>
+          </div>
+        </div>
+        <div class="foot">MIKA Laboratories · Terms · Privacy</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C. Part of the page</h3>
+      <p>Laid out like the company site's inner pages: big left-aligned heading, form beside it, full header and footer. Feels most like the existing site; the form is less of a focal point.</p>
+    </div>
+  </div>
+
+</div>
