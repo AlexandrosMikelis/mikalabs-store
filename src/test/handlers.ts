@@ -21,7 +21,16 @@ export function aSession(account: Account | null, csrfToken = 'csrf-1'): Session
 
 /** Answers `GET /session` with the given account (or signed out). */
 export function sessionHandler(account: Account | null, csrfToken = 'csrf-1'): HttpHandler {
-  return http.get(`${API}/session`, () => HttpResponse.json(aSession(account, csrfToken)))
+  return http.get(`${API}/session`, () => HttpResponse.json(asServerWrites(aSession(account, csrfToken))))
+}
+
+/**
+ * The value as the server writes it: the server leaves a field out when it is null
+ * (`default-property-inclusion: non_null` in mikalabs-server). Test answers go through this so
+ * the store is exercised against the real shape.
+ */
+export function asServerWrites(value: object): Record<string, unknown> {
+  return JSON.parse(JSON.stringify(value, (_key, v: unknown) => (v === null ? undefined : v))) as Record<string, unknown>
 }
 
 /** A problem document as the server writes it. */

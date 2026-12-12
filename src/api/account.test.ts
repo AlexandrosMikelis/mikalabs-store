@@ -123,3 +123,52 @@ test('isHandleAvailable_encodesHandleInPath', async () => {
   await expect(account.isHandleAvailable('a b')).resolves.toBe(true)
   expect(seen.path).toBe('/api/v1/account/handles/a%20b/available')
 })
+
+// The server leaves a field out of its answer when the value is null. These pin that the store
+// reads a missing field as null, so the rest of the app can rely on the types.
+const SPARSE_PROFILE = { displayName: 'Ada', links: [] }
+const SPARSE_ACCOUNT = {
+  id: '0193b1a0-0000-7000-8000-000000000001',
+  email: 'name@example.test',
+  hasPassword: true,
+  providers: [],
+  memberSince: '2026-12-01T10:00:00Z',
+  profile: SPARSE_PROFILE,
+}
+const FULL_PROFILE = { handle: null, displayName: 'Ada', bio: null, website: null, links: [] }
+
+test('getSession_signedOutAnswerWithoutAccountField_givesNullAccount', async () => {
+  record('get', '/session', { authenticated: false, csrfToken: 'csrf-1', providers: [] })
+  await expect(account.getSession()).resolves.toEqual({ authenticated: false, account: null, csrfToken: 'csrf-1', providers: [] })
+})
+
+test('getSession_accountWithMissingProfileFields_fillsThemWithNull', async () => {
+  record('get', '/session', { authenticated: true, account: SPARSE_ACCOUNT, csrfToken: 'csrf-1', providers: [] })
+  const session = await account.getSession()
+  expect(session.account?.profile).toEqual(FULL_PROFILE)
+})
+
+test('getMe_missingProfileFields_fillsThemWithNull', async () => {
+  record('get', '/me', SPARSE_ACCOUNT)
+  await expect(account.getMe()).resolves.toEqual({ ...SPARSE_ACCOUNT, profile: FULL_PROFILE })
+})
+
+test('login_missingProfileFields_fillsThemWithNull', async () => {
+  record('post', '/login', SPARSE_ACCOUNT)
+  expect((await account.login('name@example.test', 'correct horse battery')).profile).toEqual(FULL_PROFILE)
+})
+
+test('verifyEmail_missingProfileFields_fillsThemWithNull', async () => {
+  record('post', '/verify-email', SPARSE_ACCOUNT)
+  expect((await account.verifyEmail('tok', 'correct horse battery')).profile).toEqual(FULL_PROFILE)
+})
+
+test('updateProfile_missingFields_fillsThemWithNull', async () => {
+  record('put', '/me/profile', SPARSE_PROFILE)
+  await expect(account.updateProfile({ displayName: 'Ada', bio: null, website: null, links: [] })).resolves.toEqual(FULL_PROFILE)
+})
+
+test('setHandle_missingFields_fillsThemWithNull', async () => {
+  record('put', '/me/handle', { ...SPARSE_PROFILE, handle: 'ada' })
+  await expect(account.setHandle('ada')).resolves.toEqual({ ...FULL_PROFILE, handle: 'ada' })
+})
