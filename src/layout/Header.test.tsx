@@ -100,3 +100,36 @@ test('header_signOutAnswers401_countsAsSignedOut', async () => {
 
   await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent(/^\/$/))
 })
+
+test('header_hasTheCompanySitesLinks', async () => {
+  await renderApp('/', { account: null })
+  await banner().findByRole('link', { name: 'Sign in' })
+  const expected: [string, string][] = [
+    ['Services', 'https://mikalaboratories.com/services'],
+    ['Use cases', 'https://mikalaboratories.com/use-cases'],
+    ['Vision', 'https://mikalaboratories.com/vision'],
+    ['About', 'https://mikalaboratories.com/about'],
+    ['Contact', 'https://mikalaboratories.com/contact'],
+  ]
+  for (const [name, href] of expected) {
+    expect(banner().getByRole('link', { name })).toHaveAttribute('href', href)
+  }
+})
+
+test('header_menuButton_opensAndClosesTheLinks', async () => {
+  await renderApp('/', { account: null })
+  await banner().findByRole('link', { name: 'Sign in' })
+  const button = banner().getByRole('button', { name: 'Menu' })
+  expect(button).toHaveAttribute('aria-expanded', 'false')
+  await userEvent.click(button)
+  expect(button).toHaveAttribute('aria-expanded', 'true')
+  expect(screen.getByRole('banner')).toHaveClass('open')
+  await userEvent.keyboard('{Escape}')
+  expect(button).toHaveAttribute('aria-expanded', 'false')
+})
+
+test('header_signedIn_keepsTheCompanyLinks', async () => {
+  await renderApp('/', { account: anAccount() })
+  await banner().findByRole('button', { name: 'Account menu' })
+  expect(banner().getByRole('link', { name: 'Services' })).toBeInTheDocument()
+})
