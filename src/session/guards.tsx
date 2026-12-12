@@ -5,7 +5,7 @@ import { safeReturnPath } from './returnPath.ts'
 import { useSession } from './SessionProvider.tsx'
 
 /** While the session is unknown, show nothing private; if the API cannot be reached, say so. */
-function SessionGate({ children }: { children: ReactNode }) {
+export function SessionGate({ children }: { children: ReactNode }) {
   const { status, refresh } = useSession()
   if (status === 'loading') return <div className="session-wait" aria-busy="true" />
   if (status === 'unreachable') {

@@ -493,3 +493,36 @@
   color: var(--error);
   padding: 6px 12px 4px;
 }
+
+/* Provider sign-in: one outline button each, then a quiet "or" before the email form */
+.provider-sign-in {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.provider-btn {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+  color: var(--navy);
+  border-color: var(--line);
+}
+.provider-btn:hover {
+  background: var(--tint);
+  border-color: var(--accent-hover-border);
+}
+.auth-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 20px;
+  color: var(--soft);
+  font-size: 14px;
+}
+.auth-or::before,
+.auth-or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}

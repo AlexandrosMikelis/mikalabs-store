@@ -9,6 +9,7 @@ import { TextField } from '../../ui/Field.tsx'
 import { fieldErrorsFrom, messageFor } from '../../ui/messages.ts'
 import { Notice } from '../../ui/Notice.tsx'
 import { useSubmit } from '../../ui/useSubmit.ts'
+import { ProviderButtons } from './ProviderButtons.tsx'
 
 /**
  * Asks for an email and a display name only. The password is chosen on the page the verification
@@ -43,6 +44,7 @@ export function SignUp() {
   return (
     <AuthLayout title="Create an account." lead="We’ll email you a link to choose your password.">
       {showNotice ? <Notice tone="error">{messageFor(action.error)}</Notice> : null}
+      <ProviderButtons />
       <form onSubmit={onSubmit} noValidate>
         <TextField
           label="Email"

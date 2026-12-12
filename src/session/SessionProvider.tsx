@@ -9,6 +9,8 @@ export type SessionValue = {
   status: SessionStatus
   /** The signed-in account, or null when signed out (or not yet known). */
   account: Account | null
+  /** Names of the provider sign-ins the server has switched on (for example `google`). Empty until known. */
+  providers: string[]
   /** Reads the session again. Call after sign-in, verification and sign-out: the CSRF token changes. */
   refresh(): Promise<Session>
   setAccount(account: Account | null): void
@@ -37,6 +39,7 @@ const REFOCUS_AFTER_MS = 5 * 60_000
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<SessionStatus>('loading')
   const [account, setAccountState] = useState<Account | null>(null)
+  const [providers, setProviders] = useState<string[]>([])
   const [leftOnPurpose, setLeftOnPurpose] = useState(false)
   const [departureNotice, setDepartureNotice] = useState<string | null>(null)
   const csrfToken = useRef<string | null>(null)
@@ -59,6 +62,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       csrfToken.current = session.csrfToken
       lastRead.current = Date.now()
       setAccount(session.account)
+      // Keep the same list when nothing changed, so readers do not redraw on every read.
+      setProviders((current) => (current.join() === session.providers.join() ? current : session.providers))
       setStatus('ready')
       return session
     } catch (error) {
@@ -86,8 +91,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, [refresh])
 
   const value = useMemo(
-    () => ({ status, account, refresh, setAccount, confirmSignedIn, markSignedOut, leftOnPurpose, departureNotice }),
-    [status, account, refresh, setAccount, confirmSignedIn, markSignedOut, leftOnPurpose, departureNotice],
+    () => ({ status, account, providers, refresh, setAccount, confirmSignedIn, markSignedOut, leftOnPurpose, departureNotice }),
+    [status, account, providers, refresh, setAccount, confirmSignedIn, markSignedOut, leftOnPurpose, departureNotice],
   )
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>
 }

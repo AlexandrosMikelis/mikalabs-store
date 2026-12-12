@@ -33,6 +33,11 @@ export function asServerWrites(value: object): Record<string, unknown> {
   return JSON.parse(JSON.stringify(value, (_key, v: unknown) => (v === null ? undefined : v))) as Record<string, unknown>
 }
 
+/** Answers `GET /session` with the given account and the provider sign-ins the server has switched on. */
+export function sessionWithProviders(account: Account | null, providers: string[]): HttpHandler {
+  return http.get(`${API}/session`, () => HttpResponse.json(asServerWrites({ ...aSession(account), providers })))
+}
+
 /** A problem document as the server writes it. */
 export function problem(status: number, code: string, extra: Partial<Problem> = {}, headers: Record<string, string> = {}) {
   return HttpResponse.json(
