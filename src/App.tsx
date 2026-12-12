@@ -6,6 +6,7 @@ import { DeleteAccount } from './pages/account/DeleteAccount.tsx'
 import { Handle } from './pages/account/Handle.tsx'
 import { Password } from './pages/account/Password.tsx'
 import { Profile } from './pages/account/Profile.tsx'
+import { AuthCallback } from './pages/auth/AuthCallback.tsx'
 import { CheckEmail } from './pages/auth/CheckEmail.tsx'
 import { ForgotPassword } from './pages/auth/ForgotPassword.tsx'
 import { ResetPassword } from './pages/auth/ResetPassword.tsx'
@@ -98,6 +99,14 @@ export function AppRoutes() {
               <SignIn />
             </Titled>
           </RequireAnon>
+        }
+      />
+      <Route
+        path={PATHS.authCallback}
+        element={
+          <Titled title="Signing you in">
+            <AuthCallback />
+          </Titled>
         }
       />
       <Route

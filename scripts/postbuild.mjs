@@ -11,6 +11,7 @@ export const ROUTES = [
   '/check-email',
   '/verify-email',
   '/sign-in',
+  '/auth/callback',
   '/forgot-password',
   '/reset-password',
   '/account',

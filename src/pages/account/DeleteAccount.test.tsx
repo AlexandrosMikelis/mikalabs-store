@@ -71,3 +71,22 @@ test('delete_passesAxe', async () => {
   const { container } = await open()
   await expectNoA11yViolations(container)
 })
+
+test('delete_accountWithoutPassword_asksForNoPassword_andSendsNone', async () => {
+  let body: string | undefined
+  let deleted = false
+  server.use(
+    http.get(`${API}/session`, () => HttpResponse.json(aSession(deleted ? null : anAccount({ hasPassword: false, providers: ['google'] })))),
+    http.delete(`${API}/me`, async ({ request }) => {
+      body = await request.text()
+      deleted = true
+      return new HttpResponse(null, { status: 204 })
+    }),
+  )
+  await renderApp('/account/delete')
+  await screen.findByRole('heading', { level: 1, name: 'Delete account.' })
+  expect(screen.queryByLabelText('Password')).not.toBeInTheDocument()
+  await userEvent.type(word(), 'delete')
+  await userEvent.click(button())
+  await waitFor(() => expect(body).toBe(''))
+})

@@ -5,6 +5,7 @@ export const PATHS = {
   checkEmail: '/check-email',
   verifyEmail: '/verify-email',
   signIn: '/sign-in',
+  authCallback: '/auth/callback',
   forgotPassword: '/forgot-password',
   resetPassword: '/reset-password',
   account: '/account',
